@@ -13,6 +13,7 @@ exclude them. The pilot tables in `PREREGISTRATION.md` were computed from these 
 | `full-eight-per-request-effort-max.jsonl` | first 8 functions with `reasoning_effort: max`: the 48,000 output tokens ran out before any answer |
 | `full-two-per-request.jsonl` | first 8 functions, two per request |
 | `mapreduce-two-per-request.jsonl` | first 8 functions, two per pass (76 note-taking requests, 4 answering requests) |
+| `agent-one-per-episode.jsonl` | search agent (addendum), first 8 functions, one episode each: 96 step requests and 8 `episode` records holding the final answers |
 
 The pilot prompts are the registered prompts. The pilot harness numbered some fields differently (`seed`, `tag`
 instead of `run`), which is why these files are kept apart from `results/raw/`.

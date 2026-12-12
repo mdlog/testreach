@@ -1,6 +1,6 @@
 """Ask about one function, live: the whole repository goes to Savant in a single request.
 
-  python -m testreach.ask "networkx/algorithms/flow/preflowpush.py::preflow_push_impl.gap_heuristic"
+  python -m testreach.ask "networkx/algorithms/flow/preflowpush.py::preflow_push_impl.gap_heuristic" [take.json]
 
 Prints the token count the API reports, the test files Savant names, and how they compare with the coverage key.
 """
@@ -51,6 +51,10 @@ async def main(fid: str) -> None:
         print(f"  {mark}  {t}{how}")
     s = score.score_one(q, got)
     print(f"\nprecision {s['precision']:.0%}   recall {s['recall']:.0%}   F1 {s['f1']:.2f}")
+    if len(sys.argv) > 2:                      # keep the run as data (used by the demo video, so that it shows a real run)
+        json.dump({"function": fid, "kind": q["kind"], "files": len(task.units), "characters": len(task.full_text),
+                   "id": rec["id"], "ts": rec["ts"], "usage": u, "latency_s": rec["latency_s"], "wall_s": round(time.time() - t0, 1),
+                   "named": sorted(got), "key": sorted(key), "direct": sorted(direct), "score": s}, open(sys.argv[2], "w"), indent=1)
 
 
 if __name__ == "__main__":

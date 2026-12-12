@@ -137,3 +137,39 @@ text held up to about 2M tokens and weakened at 3.5M, which is why a 1.7M-token 
   rebuilds it and reports any registered function whose key differs.
 - "Never names it" means the function's name does not occur as a word in the test file. It is a proxy for
   reaching a function through other code, not a call-graph distance.
+
+## Addendum, 12 December 2026, written before the search agent's first registered request
+
+The arms above give the short-context side one retrieval step. A short-context system would not stop there: it would
+search, read, and search again. This addendum adds that system as a sixth arm. It was written after the registration
+commit and after the registered runs of the other arms had started, and before any registered request of this arm.
+Nothing above changes: the registered decision rule is still the one that decides "clearly wins" against retrieval and
+map-reduce.
+
+6. **Search agent** (`testreach/agent.py`). The same model and effort, at most 128,000 prompt tokens per request,
+   checked against usage like the other short-context arms. One episode per function. In each step Savant gets the
+   task, the function, a one-line log of every action it has taken, the notes it wrote in its latest step, and as many
+   of its most recent results as fit in an estimated 100,000 tokens. It answers with notes and up to four actions:
+   a regular-expression search over every line of every `.py` file, optionally under a path prefix (first 80 matching
+   lines, then match counts per file); reading 250 lines of a file; listing the files under a prefix. After 20 steps
+   one more request has to answer. Three runs, 48 episodes per run.
+
+Scoring is the scoring rule above. The answer is the list of file paths in the final reply's `d_test_files`; an item
+that holds more than one path is split at commas, semicolons and spaces, and only pieces ending in `.py` without `::`
+are kept (the pilot showed the agent sometimes writing "7. <function>: a.py; b.py" in a single item).
+
+The same three checks as in the decision rule (mean F1 at least 0.10 higher, worst full-corpus run above the agent's
+best run, bootstrap interval excluding zero) are applied to the full-corpus arm against the agent and reported next to
+the registered result. If the full-corpus arm does not clearly win against the agent, the README says so in its first
+paragraph and makes no claim that a short-context system cannot match it.
+
+### Pilot of the agent, on the first eight pilot functions (one run)
+
+| | F1 per function | precision | recall: test names the function | recall: test never names it | requests | prompt tokens | largest request |
+|---|---|---|---|---|---|---|---|
+| Search agent, at most 128K per request | 0.98 | 99% | 24/24 | 47/52 | 96 | 3,690,082 | 107,013 |
+| Full corpus, two per request (from the pilot table above) | 0.92 | 98% | 23/24 | 40/52 | 4 | 6,927,704 | 1,731,929 |
+
+The agent beat the full-corpus arm on these eight functions. Its records are in `pilot/agent-one-per-episode.jsonl`.
+What the pilot changed: the instruction now says `d_test_files` holds one path per item, and the answer is parsed as
+described above (the pilot row is scored that way; without the split, two of its eight answers score 0).

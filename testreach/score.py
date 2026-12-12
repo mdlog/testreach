@@ -27,8 +27,10 @@ ARMS = [("full", "Full corpus in one request (2 functions per request)"),
         ("mapreduce", "Map-reduce over ~100K windows (2 per request)"),
         ("mapreduce8", "Map-reduce over ~100K windows (8 per request)"),
         ("closed", "No corpus: what the model already knows (2 per request)"),
-        ("full8", "*Full corpus, 8 functions per request (comparison only)*")]
+        ("full8", "*Full corpus, 8 functions per request (comparison only)*"),
+        ("agent", "*Addendum: search agent, at most 128K per request, up to 21 requests per function*")]
 SHORT = ("rag", "mapreduce", "mapreduce8")      # the arms the full-corpus arm has to beat
+CAPPED = SHORT + ("agent",)                     # every arm whose requests must stay at or below WINDOW_LIMIT
 WINDOW_LIMIT = 128_000
 MARGIN = 0.10               # decision rule: the full-corpus arm must lead each short-context arm by at least this much F1
 
@@ -73,7 +75,7 @@ def collect(raw_dir: Path, questions: list[dict]):
             r = json.loads(line)
             arm = path.stem                      # one file per arm
             recs[arm].append(r)
-            if r["arm"] == "map":
+            if r["arm"] in ("map", "step"):       # note-taking requests and the agent's steps carry no answer
                 continue
             got[arm][r.get("run", 0)].update(answers(r, [by_id[i] for i in r["questions"] if i in by_id]))
     return got, recs
@@ -140,10 +142,11 @@ def main(raw_dir: Path = ROOT / "results" / "raw", out_dir: Path = ROOT / "resul
             rows = [score_one(q, got[arm][run].get(q["id"])) for q in qs]
             rows_of[(arm, run)] = rows
             per_run.append(summarize(rows))
-        ok = [r for r in recs[arm] if r.get("ok")]
+        sent = [r for r in recs[arm] if r["arm"] != "episode"]      # an "episode" record is the agent's answer, not a request
+        ok = [r for r in sent if r.get("ok")]
         L.append(f"| {label} | {len(runs)} | {fmt([s['f1'] for s in per_run])} | {pct([s['precision'] for s in per_run])} | "
                  f"{pct([s['recall_direct'] for s in per_run])} | {pct([s['recall_indirect'] for s in per_run])} | "
-                 f"{len(recs[arm]) / len(runs):,.0f} | {sum(r['usage']['prompt_tokens'] for r in ok) / len(runs) / 1e6:,.1f}M |")
+                 f"{len(sent) / len(runs):,.0f} | {sum(r['usage']['prompt_tokens'] for r in ok) / len(runs) / 1e6:,.1f}M |")
         scores["arms"][arm] = {"runs": len(runs), "f1_by_run": [round(s["f1"], 4) for s in per_run],
                                "precision_by_run": [round(s["precision"], 4) for s in per_run],
                                "recall_direct_by_run": [round(s["recall_direct"], 4) for s in per_run],
@@ -171,7 +174,7 @@ def main(raw_dir: Path = ROOT / "results" / "raw", out_dir: Path = ROOT / "resul
     L.append("|---|---|---|---|---|---|---|---|")
     over = 0
     for arm, label in ARMS:
-        rs = recs.get(arm, [])
+        rs = [r for r in recs.get(arm, []) if r["arm"] != "episode"]
         ok = [r for r in rs if r.get("ok")]
         if not ok:
             continue
@@ -179,13 +182,13 @@ def main(raw_dir: Path = ROOT / "results" / "raw", out_dir: Path = ROOT / "resul
         pt = [r["usage"]["prompt_tokens"] for r in ok]
         cached = sum((r["usage"].get("prompt_tokens_details") or {}).get("cached_tokens") or 0 for r in ok)
         lat = [r["latency_s"] for r in ok]
-        if arm in SHORT:
+        if arm in CAPPED:
             over += sum(p > WINDOW_LIMIT for p in pt)
         L.append(f"| {label} | {len(ok)} / {len(rs)} | {min(pt):,}–{max(pt):,} | {sum(pt):,} | {cached:,} | "
                  f"{sum(r['usage']['completion_tokens'] for r in ok):,} | {st.median(lat):.0f} ({max(lat):.0f}) | "
                  f"{', '.join(f'{k}: {v}' for k, v in sorted(refused.items())) or 'none'} |")
         scores["arms"][arm] |= {"requests_ok": len(ok), "requests_sent": len(rs), "prompt_tokens_total": sum(pt), "prompt_tokens_max": max(pt)}
-    L.append(f"\nRequests of the two short-context arms above {WINDOW_LIMIT:,} prompt tokens: **{over}**.")
+    L.append(f"\nRequests of the short-context arms (retrieval, map-reduce, search agent) above {WINDOW_LIMIT:,} prompt tokens: **{over}**.")
     scores["short_context_requests_over_limit"] = over
 
     L.append("\n### The decision rule, applied\n")
@@ -209,6 +212,22 @@ def main(raw_dir: Path = ROOT / "results" / "raw", out_dir: Path = ROOT / "resul
                                        "bootstrap_95": [round(lo, 4), round(hi, 4)], "interval_excludes_zero": t[2]}
         L.append(f"\n**Result: the full-corpus arm {'clearly wins' if verdict else 'does NOT clearly win'} under the rule fixed in advance.**")
         scores["decision"]["full_corpus_clearly_wins"] = verdict
+        if sorted(got.get("agent", {})):
+            o_run = scores["arms"]["agent"]["f1_by_run"]
+            other = mean_f1("agent")
+            lo, hi = bootstrap([full[k] - other[k] for k in full])
+            diff = st.mean(f_run) - st.mean(o_run)
+            t = (diff >= MARGIN, min(f_run) > max(o_run), lo > 0)
+            L.append("\n### Addendum: the same three checks against the search agent\n")
+            L.append("Registered in the addendum to PREREGISTRATION.md before the agent's first request. It does not change the result above.\n")
+            L.append(f"| comparison | mean F1 difference at least {MARGIN:.2f} | worst full-corpus run above the agent's best run | 95% interval of the difference excludes zero |")
+            L.append("|---|---|---|---|")
+            L.append(f"| full corpus (2 per request) vs search agent | {diff:+.2f} ({'yes' if t[0] else 'no'}) | {min(f_run):.2f} vs {max(o_run):.2f} ({'yes' if t[1] else 'no'}) | "
+                     f"{lo:+.2f} to {hi:+.2f} ({'yes' if t[2] else 'no'}) |")
+            L.append(f"\n**Against the search agent the full-corpus arm {'clearly wins' if all(t) else 'does NOT clearly win'} by the same three checks.**")
+            scores["addendum_agent"] = {"difference": round(diff, 4), "margin_met": t[0], "every_run_above": t[1],
+                                        "bootstrap_95": [round(lo, 4), round(hi, 4)], "interval_excludes_zero": t[2],
+                                        "full_corpus_clearly_wins": all(t)}
     else:
         L.append("Not all arms have been run yet.")
     text = "\n".join(L) + "\n"

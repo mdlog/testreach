@@ -6,6 +6,7 @@
   python -m testreach.run mapreduce8    the same, eight functions per request
   python -m testreach.run closed        no source at all, two functions per request
   python -m testreach.run full8         the whole repository, eight functions per request (shown for comparison only)
+  python -m testreach.run agent         search agent, at most 128K tokens per request, one function per episode (addendum)
 
 Three runs each by default (--runs). Needs SUBQ_API_KEY. Safe to stop and start again: finished requests are not repeated.
 """
@@ -19,7 +20,7 @@ from pathlib import Path
 
 import httpx
 
-from . import arms, corpus, questions as Q
+from . import agent, arms, corpus, questions as Q
 from .savant import Limiter
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,7 +34,7 @@ def done_records(path: Path) -> list[dict]:
 
 async def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("arm", choices=["full", "rag", "mapreduce", "mapreduce8", "closed", "full8"])
+    ap.add_argument("arm", choices=["full", "rag", "mapreduce", "mapreduce8", "closed", "full8", "agent"])
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--effort", default="high")
     ap.add_argument("--out", default=str(ROOT / "results" / "raw"))
@@ -72,6 +73,17 @@ async def main() -> None:
             if todo and kind == "full":             # the first request alone, so that the others find the corpus cached
                 await one(*todo.pop(0))
             await asyncio.gather(*[one(run, b) for run, b in todo])
+        elif kind == "agent":
+            repo = agent.Repo(task)
+            have = {(r["run"], r["questions"][0]) for r in prior if r["arm"] == "episode"}
+            sem = asyncio.Semaphore(6)
+
+            async def one(run: int, q: dict) -> None:
+                async with sem:
+                    ep = await agent.run_agent(client, limiter, task, repo, q, out, lock, {"run": run, "batch": q.get("batch")}, a.effort)
+                    print(f"  run {run} {q['id']}: {ep['ended']} after {ep['steps']} steps, {len(ep['actions'])} actions", flush=True)
+
+            await asyncio.gather(*[one(run, q) for run in range(a.runs) for q in qs if (run, q["id"]) not in have])
         elif kind == "rag":
             index = arms.Index(task, ROOT / ".cache" / "index")
             rfile = ROOT / "results" / "retrieval.json"

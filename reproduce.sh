@@ -36,7 +36,7 @@ echo "== questions"
 if [ "${1:-}" = "--live" ]; then
   echo "== live runs (needs SUBQ_API_KEY)"
   .cache/venv/bin/pip -q install -r requirements-live.txt
-  for arm in full rag mapreduce mapreduce8 closed full8; do .cache/venv/bin/python -m testreach.run "$arm" --runs "${RUNS:-3}" --out results/live/raw; done
+  for arm in full rag mapreduce mapreduce8 closed full8 agent; do .cache/venv/bin/python -m testreach.run "$arm" --runs "${RUNS:-3}" --out results/live/raw; done
   .cache/venv/bin/python -m testreach.score results/live/raw results/live
 else
   echo "== score the committed raw records"
