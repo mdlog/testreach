@@ -24,6 +24,23 @@ cannot answer from memory of the real Code; everything else is the statutory tex
 fact does not stand out from its neighbours. T1 lookup, T2 two-step chain, T3 enumeration, T4 absence and T5
 contradiction (records about the same person that disagree, far apart). This is the harder haystack by design.
 
+## What it found
+
+- **Real text holds to 2M.** Heading lookup is 100% at 1M and 2M and 99% at 3.5M, with no position falling off. The
+  two-step citation chain is 90-96% up to 2M and drops to 75% at 3.5M, losing most in the middle of the text (12/20
+  in the 40-60% fifth). Absence scores 60-98% by size; the low runs are replies that listed nothing (scored 0),
+  not wrong numbers.
+- **Enumeration is weak at every size.** Finding every section that contains a phrase scores 36-65% F1, with recall
+  at 28-49% and precision at 58-100%: Savant misses more true sections than it invents.
+- **Look-alike records break early.** Lookup falls from 92% at 0.5M to 33% at 2M and 13% at 3.5M; the two-step chain
+  from 66% to 12% at 1M and 0% at 3.5M. Contradictions between distant records are almost never found (4-18% F1)
+  at any size.
+- **The API itself was steady.** All 180 requests returned an answer; two 429s (tokens per minute) and one read
+  timeout were retried; one reply at 0.5M came back with corrupted heading text and is scored as returned.
+
+So the experiment uses a real codebase of about 1.7M tokens, inside the range where reading held, and a question
+whose answer is spread across the whole of it.
+
 ## Tables
 
 Both are generated from the raw records and checked by `../reproduce.sh` (and by the public CI run):
