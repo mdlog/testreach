@@ -28,10 +28,11 @@ contradiction (records about the same person that disagree, far apart). This is 
 
 - **Real text holds to 2M.** Heading lookup is 100% at 1M and 2M and 99% at 3.5M, with no position falling off. The
   two-step citation chain is 90-96% up to 2M and drops to 75% at 3.5M, losing most in the middle of the text (12/20
-  in the 40-60% fifth). Absence scores 60-98% by size; the low runs are replies that listed nothing (scored 0),
-  not wrong numbers.
+  in the 40-60% fifth). Absence scores 60-98% by size; the low runs are 4 of 20 replies that listed nothing
+  (scored 0), not wrong numbers.
 - **Enumeration is weak at every size.** Finding every section that contains a phrase scores 36-65% F1, with recall
-  at 28-49% and precision at 58-100%: Savant misses more true sections than it invents.
+  at 28-49% and precision at 58-100%: Savant misses more true sections than it invents, and 4 of the 20 runs
+  returned an empty list.
 - **Look-alike records break early.** Lookup falls from 92% at 0.5M to 33% at 2M and 13% at 3.5M; the two-step chain
   from 66% to 12% at 1M and 0% at 3.5M. Contradictions between distant records are almost never found (4-18% F1)
   at any size.
