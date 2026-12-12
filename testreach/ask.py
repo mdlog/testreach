@@ -43,7 +43,8 @@ async def main(fid: str) -> None:
     u = rec["usage"]
     got = score.answers(rec, [q]).get(fid, set())
     key = set(f["tests"])
-    print(f"\nprompt tokens: {u['prompt_tokens']:,}   output tokens: {u['completion_tokens']:,}   seconds: {time.time() - t0:.0f}")
+    print(f"\nprompt tokens: {u['prompt_tokens']:,}   output tokens: {u['completion_tokens']:,}   seconds at the API: {rec['latency_s']:.0f}"
+          f"   (wall clock, with the local queue: {time.time() - t0:.0f})")
     print(f"\nSavant named {len(got)} test files; coverage says {len(key)} execute the function\n")
     for t in sorted(got | key):
         mark = "hit   " if t in got and t in key else ("missed" if t in key else "wrong ")

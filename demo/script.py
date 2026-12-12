@@ -47,7 +47,9 @@ def beats() -> list[dict]:
     a = scores["arms"]
     dec, ad = scores.get("decision", {}), scores.get("addendum_agent", {})
     won, won_agent = dec.get("full_corpus_clearly_wins"), ad.get("full_corpus_clearly_wins")
-    if won and won_agent:
+    if not final(scores):
+        verdict = "These are partial numbers: the runs are still going, and the decision waits for all of them."
+    elif won and won_agent:
         verdict = "By the rule fixed before the runs, the whole repository wins, against all of them."
     elif won:
         verdict = "It beats retrieval and map-reduce by the rule fixed in advance. It does not clearly beat the search agent."

@@ -133,7 +133,7 @@ window.init = (data) => {
   add(s0 + 1.15, "");
   add(s0 + 1.2, "", { wait: [s0 + 1.2, s0 + 2.1] });
   add(s0 + 2.2, "");
-  add(s0 + 2.25, `<span id="tok">prompt tokens: ${fmt(u.prompt_tokens)}</span>   output tokens: ${fmt(u.completion_tokens)}   seconds: ${Math.round(t.wall_s)}`);
+  add(s0 + 2.25, `<span id="tok">prompt tokens: ${fmt(u.prompt_tokens)}</span>   output tokens: ${fmt(u.completion_tokens)}   seconds at the API: ${Math.round(t.latency_s)}`);
   const tKey = first("2-run", ["test files execute"], s0 + 2.8) - 0.2;
   add(tKey, "");
   add(tKey + 0.05, `Savant named ${t.named.length} test files; coverage says ${t.key.length} execute the function`);
@@ -183,7 +183,7 @@ window.init = (data) => {
     : `<b>Rule fixed before the runs:</b> lead retrieval and both map-reduce settings by at least 0.10 F1, every run above theirs. `
       + (least === null ? "" : `Smallest lead ${sign(least)}: <b class="${dec.full_corpus_clearly_wins ? "y" : "n"}">${dec.full_corpus_clearly_wins ? "met" : "not met"}</b>. `)
       + (ad ? `Search agent (added and registered before it ran): lead ${sign(ad.difference)}, <b class="${ad.full_corpus_clearly_wins ? "y" : "n"}">${ad.full_corpus_clearly_wins ? "met" : "not met"}</b>.` : "");
-  T.verdict = first("3-table", ["By the rule", "It beats"], c.startS + c.segmentS - 3);
+  T.verdict = first("3-table", ["By the rule", "It beats", "These are partial"], c.startS + c.segmentS - 3);
   return END;
 };
 
