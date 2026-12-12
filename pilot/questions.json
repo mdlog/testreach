@@ -1,0 +1,670 @@
+[
+ {
+  "id": "networkx/algorithms/centrality/degree_alg.py::degree_centrality",
+  "file": "networkx/algorithms/centrality/degree_alg.py",
+  "qualname": "degree_centrality",
+  "name": "degree_centrality",
+  "lineno": 10,
+  "kind": "public",
+  "tests": [
+   "networkx/algorithms/centrality/tests/test_degree_centrality.py",
+   "networkx/algorithms/centrality/tests/test_group.py"
+  ],
+  "direct": [
+   "networkx/algorithms/centrality/tests/test_degree_centrality.py",
+   "networkx/algorithms/centrality/tests/test_group.py"
+  ],
+  "indirect": [],
+  "n": 1,
+  "text": "networkx/algorithms/centrality/degree_alg.py::degree_centrality  (defined at line 10)",
+  "query": "Which tests execute the function degree_centrality defined in networkx/algorithms/centrality/degree_alg.py? calls to degree_centrality"
+ },
+ {
+  "id": "networkx/classes/graphviews.py::reverse_view",
+  "file": "networkx/classes/graphviews.py",
+  "qualname": "reverse_view",
+  "name": "reverse_view",
+  "lineno": 238,
+  "kind": "public",
+  "tests": [
+   "networkx/algorithms/centrality/tests/test_harmonic_centrality.py",
+   "networkx/algorithms/components/tests/test_strongly_connected.py",
+   "networkx/algorithms/connectivity/tests/test_cuts.py",
+   "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+   "networkx/algorithms/flow/tests/test_gomory_hu.py",
+   "networkx/algorithms/flow/tests/test_maxflow.py",
+   "networkx/algorithms/tests/test_dominance.py",
+   "networkx/algorithms/tests/test_voronoi.py",
+   "networkx/classes/tests/test_digraph.py",
+   "networkx/classes/tests/test_graph.py",
+   "networkx/classes/tests/test_graphviews.py",
+   "networkx/classes/tests/test_multidigraph.py",
+   "networkx/classes/tests/test_multigraph.py",
+   "networkx/classes/tests/test_special.py"
+  ],
+  "direct": [
+   "networkx/classes/tests/test_graphviews.py"
+  ],
+  "indirect": [
+   "networkx/algorithms/centrality/tests/test_harmonic_centrality.py",
+   "networkx/algorithms/components/tests/test_strongly_connected.py",
+   "networkx/algorithms/connectivity/tests/test_cuts.py",
+   "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+   "networkx/algorithms/flow/tests/test_gomory_hu.py",
+   "networkx/algorithms/flow/tests/test_maxflow.py",
+   "networkx/algorithms/tests/test_dominance.py",
+   "networkx/algorithms/tests/test_voronoi.py",
+   "networkx/classes/tests/test_digraph.py",
+   "networkx/classes/tests/test_graph.py",
+   "networkx/classes/tests/test_multidigraph.py",
+   "networkx/classes/tests/test_multigraph.py",
+   "networkx/classes/tests/test_special.py"
+  ],
+  "n": 2,
+  "text": "networkx/classes/graphviews.py::reverse_view  (defined at line 238)",
+  "query": "Which tests execute the function reverse_view defined in networkx/classes/graphviews.py? calls to reverse_view"
+ },
+ {
+  "id": "networkx/utils/union_find.py::UnionFind.union",
+  "file": "networkx/utils/union_find.py",
+  "qualname": "UnionFind.union",
+  "name": "union",
+  "lineno": 91,
+  "kind": "method",
+  "tests": [
+   "networkx/algorithms/approximation/tests/test_steinertree.py",
+   "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+   "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+   "networkx/algorithms/tests/test_cycles.py",
+   "networkx/algorithms/tests/test_lowest_common_ancestors.py",
+   "networkx/algorithms/tree/tests/test_branchings.py",
+   "networkx/algorithms/tree/tests/test_decomposition.py",
+   "networkx/algorithms/tree/tests/test_mst.py",
+   "networkx/utils/tests/test_unionfind.py"
+  ],
+  "direct": [
+   "networkx/utils/tests/test_unionfind.py"
+  ],
+  "indirect": [
+   "networkx/algorithms/approximation/tests/test_steinertree.py",
+   "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+   "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+   "networkx/algorithms/tests/test_cycles.py",
+   "networkx/algorithms/tests/test_lowest_common_ancestors.py",
+   "networkx/algorithms/tree/tests/test_branchings.py",
+   "networkx/algorithms/tree/tests/test_decomposition.py",
+   "networkx/algorithms/tree/tests/test_mst.py"
+  ],
+  "n": 3,
+  "text": "networkx/utils/union_find.py::UnionFind.union  (defined at line 91)",
+  "query": "Which tests execute the function UnionFind.union defined in networkx/utils/union_find.py? calls to union"
+ },
+ {
+  "id": "networkx/algorithms/isomorphism/isomorphvf2.py::DiGraphMatcher.candidate_pairs_iter",
+  "file": "networkx/algorithms/isomorphism/isomorphvf2.py",
+  "qualname": "DiGraphMatcher.candidate_pairs_iter",
+  "name": "candidate_pairs_iter",
+  "lineno": 623,
+  "kind": "method",
+  "tests": [
+   "networkx/algorithms/isomorphism/tests/test_isomorphism.py",
+   "networkx/algorithms/isomorphism/tests/test_isomorphvf2.py",
+   "networkx/algorithms/isomorphism/tests/test_temporalisomorphvf2.py",
+   "networkx/algorithms/isomorphism/tests/test_vf2userfunc.py",
+   "networkx/algorithms/minors/tests/test_contraction.py",
+   "networkx/algorithms/tests/test_dag.py",
+   "networkx/algorithms/tests/test_summarization.py",
+   "networkx/algorithms/tests/test_triads.py",
+   "networkx/classes/tests/test_digraph_historical.py",
+   "networkx/classes/tests/test_multidigraph.py",
+   "networkx/classes/tests/test_special.py",
+   "networkx/generators/tests/test_directed.py",
+   "networkx/generators/tests/test_geometric.py",
+   "networkx/generators/tests/test_stochastic.py",
+   "networkx/readwrite/json_graph/tests/test_cytoscape.py",
+   "networkx/readwrite/json_graph/tests/test_node_link.py",
+   "networkx/readwrite/json_graph/tests/test_tree.py",
+   "networkx/tests/test_convert_scipy.py"
+  ],
+  "direct": [],
+  "indirect": [
+   "networkx/algorithms/isomorphism/tests/test_isomorphism.py",
+   "networkx/algorithms/isomorphism/tests/test_isomorphvf2.py",
+   "networkx/algorithms/isomorphism/tests/test_temporalisomorphvf2.py",
+   "networkx/algorithms/isomorphism/tests/test_vf2userfunc.py",
+   "networkx/algorithms/minors/tests/test_contraction.py",
+   "networkx/algorithms/tests/test_dag.py",
+   "networkx/algorithms/tests/test_summarization.py",
+   "networkx/algorithms/tests/test_triads.py",
+   "networkx/classes/tests/test_digraph_historical.py",
+   "networkx/classes/tests/test_multidigraph.py",
+   "networkx/classes/tests/test_special.py",
+   "networkx/generators/tests/test_directed.py",
+   "networkx/generators/tests/test_geometric.py",
+   "networkx/generators/tests/test_stochastic.py",
+   "networkx/readwrite/json_graph/tests/test_cytoscape.py",
+   "networkx/readwrite/json_graph/tests/test_node_link.py",
+   "networkx/readwrite/json_graph/tests/test_tree.py",
+   "networkx/tests/test_convert_scipy.py"
+  ],
+  "n": 4,
+  "text": "networkx/algorithms/isomorphism/isomorphvf2.py::DiGraphMatcher.candidate_pairs_iter  (defined at line 623)",
+  "query": "Which tests execute the function DiGraphMatcher.candidate_pairs_iter defined in networkx/algorithms/isomorphism/isomorphvf2.py? calls to candidate_pairs_iter"
+ },
+ {
+  "id": "networkx/classes/graph.py::Graph.remove_edges_from",
+  "file": "networkx/classes/graph.py",
+  "qualname": "Graph.remove_edges_from",
+  "name": "remove_edges_from",
+  "lineno": 1141,
+  "kind": "method",
+  "tests": [
+   "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+   "networkx/algorithms/centrality/tests/test_closeness_centrality.py",
+   "networkx/algorithms/community/tests/test_centrality.py",
+   "networkx/algorithms/connectivity/tests/test_cuts.py",
+   "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+   "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+   "networkx/algorithms/connectivity/tests/test_kcomponents.py",
+   "networkx/algorithms/connectivity/tests/test_kcutsets.py",
+   "networkx/algorithms/flow/tests/test_maxflow.py",
+   "networkx/algorithms/isomorphism/tests/test_isomorphvf2.py",
+   "networkx/algorithms/isomorphism/tests/test_vf2pp.py",
+   "networkx/algorithms/tests/test_core.py",
+   "networkx/algorithms/tests/test_sparsifiers.py",
+   "networkx/classes/tests/test_function.py",
+   "networkx/classes/tests/test_graph.py",
+   "networkx/classes/tests/test_graph_historical.py",
+   "networkx/classes/tests/test_graphviews.py",
+   "networkx/classes/tests/test_special.py",
+   "networkx/generators/tests/test_line.py"
+  ],
+  "direct": [
+   "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+   "networkx/algorithms/centrality/tests/test_closeness_centrality.py",
+   "networkx/algorithms/connectivity/tests/test_cuts.py",
+   "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+   "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+   "networkx/algorithms/connectivity/tests/test_kcomponents.py",
+   "networkx/algorithms/connectivity/tests/test_kcutsets.py",
+   "networkx/algorithms/flow/tests/test_maxflow.py",
+   "networkx/algorithms/isomorphism/tests/test_isomorphvf2.py",
+   "networkx/algorithms/isomorphism/tests/test_vf2pp.py",
+   "networkx/classes/tests/test_function.py",
+   "networkx/classes/tests/test_graph.py",
+   "networkx/classes/tests/test_graphviews.py"
+  ],
+  "indirect": [
+   "networkx/algorithms/community/tests/test_centrality.py",
+   "networkx/algorithms/tests/test_core.py",
+   "networkx/algorithms/tests/test_sparsifiers.py",
+   "networkx/classes/tests/test_graph_historical.py",
+   "networkx/classes/tests/test_special.py",
+   "networkx/generators/tests/test_line.py"
+  ],
+  "n": 5,
+  "text": "networkx/classes/graph.py::Graph.remove_edges_from  (defined at line 1141)",
+  "query": "Which tests execute the function Graph.remove_edges_from defined in networkx/classes/graph.py? calls to remove_edges_from"
+ },
+ {
+  "id": "networkx/algorithms/centrality/betweenness.py::_single_source_dijkstra_path_basic",
+  "file": "networkx/algorithms/centrality/betweenness.py",
+  "qualname": "_single_source_dijkstra_path_basic",
+  "name": "_single_source_dijkstra_path_basic",
+  "lineno": 281,
+  "kind": "private",
+  "tests": [
+   "networkx/algorithms/centrality/tests/test_betweenness_centrality.py",
+   "networkx/algorithms/centrality/tests/test_betweenness_centrality_subset.py",
+   "networkx/algorithms/centrality/tests/test_group.py"
+  ],
+  "direct": [],
+  "indirect": [
+   "networkx/algorithms/centrality/tests/test_betweenness_centrality.py",
+   "networkx/algorithms/centrality/tests/test_betweenness_centrality_subset.py",
+   "networkx/algorithms/centrality/tests/test_group.py"
+  ],
+  "n": 6,
+  "text": "networkx/algorithms/centrality/betweenness.py::_single_source_dijkstra_path_basic  (defined at line 281)",
+  "query": "Which tests execute the function _single_source_dijkstra_path_basic defined in networkx/algorithms/centrality/betweenness.py? calls to _single_source_dijkstra_path_basic"
+ },
+ {
+  "id": "networkx/algorithms/planarity.py::LRPlanarity.lr_planarity",
+  "file": "networkx/algorithms/planarity.py",
+  "qualname": "LRPlanarity.lr_planarity",
+  "name": "lr_planarity",
+  "lineno": 322,
+  "kind": "method",
+  "tests": [
+   "networkx/algorithms/tests/test_planarity.py",
+   "networkx/drawing/tests/test_layout.py",
+   "networkx/generators/tests/test_classic.py"
+  ],
+  "direct": [
+   "networkx/algorithms/tests/test_planarity.py"
+  ],
+  "indirect": [
+   "networkx/drawing/tests/test_layout.py",
+   "networkx/generators/tests/test_classic.py"
+  ],
+  "n": 7,
+  "text": "networkx/algorithms/planarity.py::LRPlanarity.lr_planarity  (defined at line 322)",
+  "query": "Which tests execute the function LRPlanarity.lr_planarity defined in networkx/algorithms/planarity.py? calls to lr_planarity"
+ },
+ {
+  "id": "networkx/algorithms/flow/preflowpush.py::preflow_push",
+  "file": "networkx/algorithms/flow/preflowpush.py",
+  "qualname": "preflow_push",
+  "name": "preflow_push",
+  "lineno": 292,
+  "kind": "public",
+  "tests": [
+   "networkx/algorithms/connectivity/tests/test_connectivity.py",
+   "networkx/algorithms/connectivity/tests/test_cuts.py",
+   "networkx/algorithms/connectivity/tests/test_disjoint_paths.py",
+   "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+   "networkx/algorithms/flow/tests/test_gomory_hu.py",
+   "networkx/algorithms/flow/tests/test_maxflow.py",
+   "networkx/algorithms/flow/tests/test_maxflow_large_graph.py",
+   "networkx/algorithms/flow/tests/test_mincost.py"
+  ],
+  "direct": [
+   "networkx/algorithms/connectivity/tests/test_connectivity.py",
+   "networkx/algorithms/connectivity/tests/test_cuts.py",
+   "networkx/algorithms/connectivity/tests/test_disjoint_paths.py",
+   "networkx/algorithms/flow/tests/test_gomory_hu.py",
+   "networkx/algorithms/flow/tests/test_maxflow.py",
+   "networkx/algorithms/flow/tests/test_maxflow_large_graph.py"
+  ],
+  "indirect": [
+   "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+   "networkx/algorithms/flow/tests/test_mincost.py"
+  ],
+  "n": 8,
+  "text": "networkx/algorithms/flow/preflowpush.py::preflow_push  (defined at line 292)",
+  "query": "Which tests execute the function preflow_push defined in networkx/algorithms/flow/preflowpush.py? calls to preflow_push"
+ },
+ {
+  "id": "networkx/classes/multigraph.py::MultiGraph.get_edge_data",
+  "file": "networkx/classes/multigraph.py",
+  "qualname": "MultiGraph.get_edge_data",
+  "name": "get_edge_data",
+  "lineno": 898,
+  "kind": "method",
+  "tests": [
+   "networkx/algorithms/minors/tests/test_contraction.py",
+   "networkx/algorithms/tests/test_summarization.py",
+   "networkx/classes/tests/test_multidigraph.py",
+   "networkx/classes/tests/test_multigraph.py",
+   "networkx/classes/tests/test_special.py"
+  ],
+  "direct": [
+   "networkx/classes/tests/test_multigraph.py"
+  ],
+  "indirect": [
+   "networkx/algorithms/minors/tests/test_contraction.py",
+   "networkx/algorithms/tests/test_summarization.py",
+   "networkx/classes/tests/test_multidigraph.py",
+   "networkx/classes/tests/test_special.py"
+  ],
+  "n": 9,
+  "text": "networkx/classes/multigraph.py::MultiGraph.get_edge_data  (defined at line 898)",
+  "query": "Which tests execute the function MultiGraph.get_edge_data defined in networkx/classes/multigraph.py? calls to get_edge_data"
+ },
+ {
+  "id": "networkx/generators/community.py::_zipf_rv_below",
+  "file": "networkx/generators/community.py",
+  "qualname": "_zipf_rv_below",
+  "name": "_zipf_rv_below",
+  "lineno": 665,
+  "kind": "private",
+  "tests": [
+   "networkx/algorithms/community/tests/test_louvain.py",
+   "networkx/generators/tests/test_community.py"
+  ],
+  "direct": [],
+  "indirect": [
+   "networkx/algorithms/community/tests/test_louvain.py",
+   "networkx/generators/tests/test_community.py"
+  ],
+  "n": 10,
+  "text": "networkx/generators/community.py::_zipf_rv_below  (defined at line 665)",
+  "query": "Which tests execute the function _zipf_rv_below defined in networkx/generators/community.py? calls to _zipf_rv_below"
+ },
+ {
+  "id": "networkx/algorithms/isomorphism/vf2pp.py::_find_candidates_Di",
+  "file": "networkx/algorithms/isomorphism/vf2pp.py",
+  "qualname": "_find_candidates_Di",
+  "name": "_find_candidates_Di",
+  "lineno": 522,
+  "kind": "private",
+  "tests": [
+   "networkx/algorithms/isomorphism/tests/test_isomorphvf2.py",
+   "networkx/algorithms/isomorphism/tests/test_vf2pp.py",
+   "networkx/algorithms/isomorphism/tests/test_vf2pp_helpers.py"
+  ],
+  "direct": [
+   "networkx/algorithms/isomorphism/tests/test_vf2pp_helpers.py"
+  ],
+  "indirect": [
+   "networkx/algorithms/isomorphism/tests/test_isomorphvf2.py",
+   "networkx/algorithms/isomorphism/tests/test_vf2pp.py"
+  ],
+  "n": 11,
+  "text": "networkx/algorithms/isomorphism/vf2pp.py::_find_candidates_Di  (defined at line 522)",
+  "query": "Which tests execute the function _find_candidates_Di defined in networkx/algorithms/isomorphism/vf2pp.py? calls to _find_candidates_Di"
+ },
+ {
+  "id": "networkx/utils/heaps.py::PairingHeap.insert",
+  "file": "networkx/utils/heaps.py",
+  "qualname": "PairingHeap.insert",
+  "name": "insert",
+  "lineno": 177,
+  "kind": "method",
+  "tests": [
+   "networkx/algorithms/connectivity/tests/test_stoer_wagner.py",
+   "networkx/utils/tests/test_heaps.py"
+  ],
+  "direct": [
+   "networkx/utils/tests/test_heaps.py"
+  ],
+  "indirect": [
+   "networkx/algorithms/connectivity/tests/test_stoer_wagner.py"
+  ],
+  "n": 12,
+  "text": "networkx/utils/heaps.py::PairingHeap.insert  (defined at line 177)",
+  "query": "Which tests execute the function PairingHeap.insert defined in networkx/utils/heaps.py? calls to insert"
+ },
+ {
+  "id": "networkx/algorithms/bipartite/matching.py::eppstein_matching",
+  "file": "networkx/algorithms/bipartite/matching.py",
+  "qualname": "eppstein_matching",
+  "name": "eppstein_matching",
+  "lineno": 186,
+  "kind": "public",
+  "tests": [
+   "networkx/algorithms/bipartite/tests/test_covering.py",
+   "networkx/algorithms/bipartite/tests/test_matching.py",
+   "networkx/algorithms/tests/test_covering.py"
+  ],
+  "direct": [
+   "networkx/algorithms/bipartite/tests/test_covering.py",
+   "networkx/algorithms/bipartite/tests/test_matching.py",
+   "networkx/algorithms/tests/test_covering.py"
+  ],
+  "indirect": [],
+  "n": 13,
+  "text": "networkx/algorithms/bipartite/matching.py::eppstein_matching  (defined at line 186)",
+  "query": "Which tests execute the function eppstein_matching defined in networkx/algorithms/bipartite/matching.py? calls to eppstein_matching"
+ },
+ {
+  "id": "networkx/generators/lattice.py::grid_graph",
+  "file": "networkx/generators/lattice.py",
+  "qualname": "grid_graph",
+  "name": "grid_graph",
+  "lineno": 90,
+  "kind": "public",
+  "tests": [
+   "networkx/algorithms/approximation/tests/test_kcomponents.py",
+   "networkx/algorithms/connectivity/tests/test_kcutsets.py",
+   "networkx/algorithms/tests/test_chordal.py",
+   "networkx/algorithms/tests/test_euler.py",
+   "networkx/generators/tests/test_classic.py",
+   "networkx/generators/tests/test_geometric.py",
+   "networkx/generators/tests/test_lattice.py",
+   "networkx/generators/tests/test_line.py"
+  ],
+  "direct": [
+   "networkx/algorithms/approximation/tests/test_kcomponents.py",
+   "networkx/algorithms/connectivity/tests/test_kcutsets.py",
+   "networkx/algorithms/tests/test_chordal.py",
+   "networkx/generators/tests/test_classic.py",
+   "networkx/generators/tests/test_geometric.py",
+   "networkx/generators/tests/test_lattice.py"
+  ],
+  "indirect": [
+   "networkx/algorithms/tests/test_euler.py",
+   "networkx/generators/tests/test_line.py"
+  ],
+  "n": 14,
+  "text": "networkx/generators/lattice.py::grid_graph  (defined at line 90)",
+  "query": "Which tests execute the function grid_graph defined in networkx/generators/lattice.py? calls to grid_graph"
+ },
+ {
+  "id": "networkx/algorithms/matching.py::max_weight_matching.addBlossom",
+  "file": "networkx/algorithms/matching.py",
+  "qualname": "max_weight_matching.addBlossom",
+  "name": "addBlossom",
+  "lineno": 579,
+  "kind": "private",
+  "tests": [
+   "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+   "networkx/algorithms/tests/test_covering.py",
+   "networkx/algorithms/tests/test_matching.py",
+   "networkx/algorithms/tests/test_regular.py"
+  ],
+  "direct": [],
+  "indirect": [
+   "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+   "networkx/algorithms/tests/test_covering.py",
+   "networkx/algorithms/tests/test_matching.py",
+   "networkx/algorithms/tests/test_regular.py"
+  ],
+  "n": 15,
+  "text": "networkx/algorithms/matching.py::max_weight_matching.addBlossom  (defined at line 579)",
+  "query": "Which tests execute the function max_weight_matching.addBlossom defined in networkx/algorithms/matching.py? calls to addBlossom"
+ },
+ {
+  "id": "networkx/algorithms/flow/networksimplex.py::_DataEssentialsAndFunctions.find_entering_edges",
+  "file": "networkx/algorithms/flow/networksimplex.py",
+  "qualname": "_DataEssentialsAndFunctions.find_entering_edges",
+  "name": "find_entering_edges",
+  "lineno": 266,
+  "kind": "private",
+  "tests": [
+   "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+   "networkx/algorithms/flow/tests/test_mincost.py",
+   "networkx/algorithms/flow/tests/test_networksimplex.py"
+  ],
+  "direct": [],
+  "indirect": [
+   "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+   "networkx/algorithms/flow/tests/test_mincost.py",
+   "networkx/algorithms/flow/tests/test_networksimplex.py"
+  ],
+  "n": 16,
+  "text": "networkx/algorithms/flow/networksimplex.py::_DataEssentialsAndFunctions.find_entering_edges  (defined at line 266)",
+  "query": "Which tests execute the function _DataEssentialsAndFunctions.find_entering_edges defined in networkx/algorithms/flow/networksimplex.py? calls to find_entering_edges"
+ },
+ {
+  "id": "networkx/utils/misc.py::_dict_to_numpy_array2",
+  "file": "networkx/utils/misc.py",
+  "qualname": "_dict_to_numpy_array2",
+  "name": "_dict_to_numpy_array2",
+  "lineno": 108,
+  "kind": "private",
+  "tests": [
+   "networkx/algorithms/assortativity/tests/test_correlation.py",
+   "networkx/algorithms/assortativity/tests/test_mixing.py",
+   "networkx/algorithms/shortest_paths/tests/test_dense_numpy.py",
+   "networkx/utils/tests/test_misc.py"
+  ],
+  "direct": [
+   "networkx/utils/tests/test_misc.py"
+  ],
+  "indirect": [
+   "networkx/algorithms/assortativity/tests/test_correlation.py",
+   "networkx/algorithms/assortativity/tests/test_mixing.py",
+   "networkx/algorithms/shortest_paths/tests/test_dense_numpy.py"
+  ],
+  "n": 17,
+  "text": "networkx/utils/misc.py::_dict_to_numpy_array2  (defined at line 108)",
+  "query": "Which tests execute the function _dict_to_numpy_array2 defined in networkx/utils/misc.py? calls to _dict_to_numpy_array2"
+ },
+ {
+  "id": "networkx/algorithms/simple_paths.py::is_simple_path",
+  "file": "networkx/algorithms/simple_paths.py",
+  "qualname": "is_simple_path",
+  "name": "is_simple_path",
+  "lineno": 17,
+  "kind": "public",
+  "tests": [
+   "networkx/algorithms/tests/test_simple_paths.py",
+   "networkx/algorithms/tests/test_tournament.py"
+  ],
+  "direct": [
+   "networkx/algorithms/tests/test_simple_paths.py"
+  ],
+  "indirect": [
+   "networkx/algorithms/tests/test_tournament.py"
+  ],
+  "n": 18,
+  "text": "networkx/algorithms/simple_paths.py::is_simple_path  (defined at line 17)",
+  "query": "Which tests execute the function is_simple_path defined in networkx/algorithms/simple_paths.py? calls to is_simple_path"
+ },
+ {
+  "id": "networkx/classes/multidigraph.py::MultiDiGraph.remove_edge",
+  "file": "networkx/classes/multidigraph.py",
+  "qualname": "MultiDiGraph.remove_edge",
+  "name": "remove_edge",
+  "lineno": 515,
+  "kind": "method",
+  "tests": [
+   "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+   "networkx/algorithms/tests/test_euler.py",
+   "networkx/algorithms/tree/tests/test_mst.py",
+   "networkx/classes/tests/test_function.py",
+   "networkx/classes/tests/test_multidigraph.py",
+   "networkx/classes/tests/test_special.py"
+  ],
+  "direct": [
+   "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+   "networkx/algorithms/tree/tests/test_mst.py",
+   "networkx/classes/tests/test_function.py",
+   "networkx/classes/tests/test_multidigraph.py"
+  ],
+  "indirect": [
+   "networkx/algorithms/tests/test_euler.py",
+   "networkx/classes/tests/test_special.py"
+  ],
+  "n": 19,
+  "text": "networkx/classes/multidigraph.py::MultiDiGraph.remove_edge  (defined at line 515)",
+  "query": "Which tests execute the function MultiDiGraph.remove_edge defined in networkx/classes/multidigraph.py? calls to remove_edge"
+ },
+ {
+  "id": "networkx/generators/random_graphs.py::watts_strogatz_graph",
+  "file": "networkx/generators/random_graphs.py",
+  "qualname": "watts_strogatz_graph",
+  "name": "watts_strogatz_graph",
+  "lineno": 389,
+  "kind": "public",
+  "tests": [
+   "networkx/algorithms/tests/test_smallworld.py",
+   "networkx/generators/tests/test_random_graphs.py"
+  ],
+  "direct": [
+   "networkx/generators/tests/test_random_graphs.py"
+  ],
+  "indirect": [
+   "networkx/algorithms/tests/test_smallworld.py"
+  ],
+  "n": 20,
+  "text": "networkx/generators/random_graphs.py::watts_strogatz_graph  (defined at line 389)",
+  "query": "Which tests execute the function watts_strogatz_graph defined in networkx/generators/random_graphs.py? calls to watts_strogatz_graph"
+ },
+ {
+  "id": "networkx/algorithms/flow/networksimplex.py::_DataEssentialsAndFunctions.make_root",
+  "file": "networkx/algorithms/flow/networksimplex.py",
+  "qualname": "_DataEssentialsAndFunctions.make_root",
+  "name": "make_root",
+  "lineno": 183,
+  "kind": "private",
+  "tests": [
+   "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+   "networkx/algorithms/flow/tests/test_mincost.py",
+   "networkx/algorithms/flow/tests/test_networksimplex.py"
+  ],
+  "direct": [],
+  "indirect": [
+   "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+   "networkx/algorithms/flow/tests/test_mincost.py",
+   "networkx/algorithms/flow/tests/test_networksimplex.py"
+  ],
+  "n": 21,
+  "text": "networkx/algorithms/flow/networksimplex.py::_DataEssentialsAndFunctions.make_root  (defined at line 183)",
+  "query": "Which tests execute the function _DataEssentialsAndFunctions.make_root defined in networkx/algorithms/flow/networksimplex.py? calls to make_root"
+ },
+ {
+  "id": "networkx/algorithms/flow/maxflow.py::minimum_cut_value",
+  "file": "networkx/algorithms/flow/maxflow.py",
+  "qualname": "minimum_cut_value",
+  "name": "minimum_cut_value",
+  "lineno": 471,
+  "kind": "public",
+  "tests": [
+   "networkx/algorithms/flow/tests/test_gomory_hu.py",
+   "networkx/algorithms/flow/tests/test_maxflow.py"
+  ],
+  "direct": [
+   "networkx/algorithms/flow/tests/test_gomory_hu.py",
+   "networkx/algorithms/flow/tests/test_maxflow.py"
+  ],
+  "indirect": [],
+  "n": 22,
+  "text": "networkx/algorithms/flow/maxflow.py::minimum_cut_value  (defined at line 471)",
+  "query": "Which tests execute the function minimum_cut_value defined in networkx/algorithms/flow/maxflow.py? calls to minimum_cut_value"
+ },
+ {
+  "id": "networkx/utils/heaps.py::PairingHeap.pop",
+  "file": "networkx/utils/heaps.py",
+  "qualname": "PairingHeap.pop",
+  "name": "pop",
+  "lineno": 165,
+  "kind": "method",
+  "tests": [
+   "networkx/algorithms/connectivity/tests/test_stoer_wagner.py",
+   "networkx/utils/tests/test_heaps.py"
+  ],
+  "direct": [
+   "networkx/utils/tests/test_heaps.py"
+  ],
+  "indirect": [
+   "networkx/algorithms/connectivity/tests/test_stoer_wagner.py"
+  ],
+  "n": 23,
+  "text": "networkx/utils/heaps.py::PairingHeap.pop  (defined at line 165)",
+  "query": "Which tests execute the function PairingHeap.pop defined in networkx/utils/heaps.py? calls to pop"
+ },
+ {
+  "id": "networkx/algorithms/flow/preflowpush.py::preflow_push_impl.gap_heuristic",
+  "file": "networkx/algorithms/flow/preflowpush.py",
+  "qualname": "preflow_push_impl.gap_heuristic",
+  "name": "gap_heuristic",
+  "lineno": 175,
+  "kind": "private",
+  "tests": [
+   "networkx/algorithms/connectivity/tests/test_connectivity.py",
+   "networkx/algorithms/connectivity/tests/test_cuts.py",
+   "networkx/algorithms/connectivity/tests/test_disjoint_paths.py",
+   "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+   "networkx/algorithms/flow/tests/test_gomory_hu.py",
+   "networkx/algorithms/flow/tests/test_maxflow.py",
+   "networkx/algorithms/flow/tests/test_maxflow_large_graph.py",
+   "networkx/algorithms/flow/tests/test_mincost.py"
+  ],
+  "direct": [],
+  "indirect": [
+   "networkx/algorithms/connectivity/tests/test_connectivity.py",
+   "networkx/algorithms/connectivity/tests/test_cuts.py",
+   "networkx/algorithms/connectivity/tests/test_disjoint_paths.py",
+   "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+   "networkx/algorithms/flow/tests/test_gomory_hu.py",
+   "networkx/algorithms/flow/tests/test_maxflow.py",
+   "networkx/algorithms/flow/tests/test_maxflow_large_graph.py",
+   "networkx/algorithms/flow/tests/test_mincost.py"
+  ],
+  "n": 24,
+  "text": "networkx/algorithms/flow/preflowpush.py::preflow_push_impl.gap_heuristic  (defined at line 175)",
+  "query": "Which tests execute the function preflow_push_impl.gap_heuristic defined in networkx/algorithms/flow/preflowpush.py? calls to gap_heuristic"
+ }
+]

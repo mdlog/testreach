@@ -1,0 +1,8 @@
+This repository contains no networkx source code. reproduce.sh downloads networkx 3.4.2
+(https://github.com/networkx/networkx, BSD 3-Clause License, Copyright (c) 2004-2024 NetworkX Developers)
+at a pinned commit and uses it as the corpus and, through its own test suite, as the source of the answer key.
+
+File paths and function names from networkx appear in questions/, key/ and results/.
+
+Retrieval arm: bm25s (MIT), fastembed (Apache-2.0) with the models BAAI/bge-small-en-v1.5 (MIT) and
+Xenova/ms-marco-MiniLM-L-6-v2 (Apache-2.0), downloaded at run time.

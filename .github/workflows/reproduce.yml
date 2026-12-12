@@ -1,0 +1,24 @@
+name: reproduce
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild the answer key from coverage and re-score the committed API records
+        run: ./reproduce.sh
+      - name: Table
+        if: always()
+        run: |
+          if [ -f results/table.md ]; then
+            echo "## Comparison table, recomputed in this run" >> "$GITHUB_STEP_SUMMARY"
+            cat results/table.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No registered records yet: key and questions checked only." >> "$GITHUB_STEP_SUMMARY"
+          fi

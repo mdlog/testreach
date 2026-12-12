@@ -1,0 +1,20 @@
+{
+ "model": "subq-savant-1.4",
+ "ts": "2026-12-12T09:19:25Z",
+ "n_staff": 1500,
+ "prompt_chars": 604235,
+ "prompt_tokens": 125200,
+ "chars_per_token": 4.8262,
+ "chars_per_record": 23216.46,
+ "usage": {
+  "prompt_tokens": 125200,
+  "completion_tokens": 2316,
+  "total_tokens": 127516,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1841
+  }
+ }
+}
