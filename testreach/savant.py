@@ -17,6 +17,7 @@ from pathlib import Path
 import httpx
 
 BASE = "https://api.subq.ai/v1"
+SHORT = 200_000            # requests up to this many tokens count as short for queueing
 MODEL = "subq-savant-1.4"  # versioned id: the -latest alias does not use this model's own rate-limit pool
 
 
@@ -79,11 +80,14 @@ class Limiter:
         def attempt(st: dict, now: float) -> bool:
             st["waiting"].setdefault(fid, [tokens, now, os.getpid()])
             flying = sum(v[0] for v in st["flights"].values())
+            short = sum(v[0] for v in st["flights"].values() if v[0] <= SHORT)
             held_back: list[tuple[int, float]] = []  # older requests that cannot start now: (tokens, waiting since)
             for i, v in sorted(st["waiting"].items(), key=lambda kv: kv[1][1]):
-                # going ahead of an older request is allowed while that request is still fresh (under 10 minutes)
-                # or when it could still start next to this one; after that it is strictly first
+                # going ahead of an older request is allowed while that request is still fresh (under 10 minutes),
+                # or when it could still start next to this one, or when this is a short request and the short
+                # requests in flight together still leave room for it; otherwise the older request is strictly first
                 ok = self._fits(st, v[0]) and all(now - since < 600 or flying + v[0] + h <= self.in_flight_cap
+                                                  or (v[0] <= SHORT and short + v[0] + h <= self.in_flight_cap)
                                                   for h, since in held_back)
                 if i == fid:
                     if ok:

@@ -43,6 +43,7 @@ else
   if ls results/raw/*.jsonl >/dev/null 2>&1; then
     .cache/venv/bin/python -m testreach.score > /dev/null
     git diff --exit-code -- results/table.md results/scores.json && echo "results/table.md is exactly what the raw records give"
+    .cache/venv/bin/python -m testreach.readme --check
   else
     echo "no registered records yet"
   fi
