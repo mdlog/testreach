@@ -1,0 +1,9 @@
+{
+  "name": "testreach-demo-video",
+  "private": true,
+  "type": "module",
+  "description": "Renders the demo video frame by frame from a real run (take.json) and the scored results (../results/scores.json).",
+  "devDependencies": {
+    "playwright": "1.61.1"
+  }
+}

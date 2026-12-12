@@ -1,32 +1,94 @@
 # testreach
 
-Which test files execute this function? Asked of Savant with the whole of networkx (1.73M tokens) in one request,
-and scored against what the test suite actually executed.
+**Which test files execute this function?** Savant reads all of networkx 3.4.2 (566 files, tests included,
+about 1.73M prompt tokens) in one request and names them. The answer is scored against what the test suite really
+executed, recorded per test with coverage.py. The same questions go to the same model in four other ways: retrieval
+into 128K, map-reduce over ~100K windows (two settings), a search agent that never sees more than 128K at once, and no
+source at all.
 
-**Status: registered, runs in progress.** The questions, the scoring rule and the decision rule are fixed in
-[PREREGISTRATION.md](PREREGISTRATION.md). This file will lead with the comparison table once the registered runs
-are in; until then the only numbers are the pilot's, in the pre-registration.
+<!-- result:start -->
+**Status: the registered runs are in progress.** The result paragraph and the table below are filled in from
+`results/` when they finish.
+<!-- result:end -->
+
+<!-- table:start (written by testreach.readme from results/table.md) -->
+<!-- table:end -->
+
+The full table, with recall split by kind of function, every API usage figure and the decision rule applied, is
+[`results/table.md`](results/table.md). It is recomputed from the raw records by `./reproduce.sh` and by the
+[public CI run](https://github.com/mdlog/testreach/actions/workflows/reproduce.yml).
+
+## How Savant is used
+
+- **Model:** `subq-savant-1.4` (the versioned id), `reasoning_effort: high`, `max_tokens: 48000`, structured output
+  with a strict JSON schema, temperature fixed by the API.
+- **One request holds the whole repository:** the 566 `.py` files in path order, each under a `=== path ===` heading,
+  then the task and two functions. The repository prefix is identical in every request and sent with a
+  `prompt_cache_key`, so after the first request it is served from cache (`usage.prompt_tokens_details.cached_tokens`
+  is in every record).
+- **Savant is also the reader in every comparison arm**, so the comparison is about how the text reaches the model,
+  not which model reads it.
+- **Rate limits shape the harness:** Savant allows 10 requests and 5M input tokens in flight at once. A cross-process
+  limiter (`testreach/savant.py`) keeps every arm inside those limits, retries 429 and 5xx with backoff, and logs every
+  attempt.
+
+## The experiment
+
+Written down and pushed before the first registered request: [`PREREGISTRATION.md`](PREREGISTRATION.md) (corpus, how
+the key is built, how the 48 functions were drawn, the arms, the scoring rule and the decision rule, with every pilot
+number that was seen first). The search-agent arm was added afterwards in a dated addendum, before its own first
+request.
+
+- **Answer key:** `pytest --cov=networkx --cov-context=test` over the whole networkx suite (5,492 tests). A test file
+  is in a function's key if one of its tests ran a line of the function's body. Recorded three times; the two functions
+  whose key changed between recordings were excluded. The CI run rebuilds the key on GitHub's machine and checks it.
+- **Questions:** 48 functions drawn with a fixed seed, 16 public functions, 16 private helpers, 16 methods; 286
+  (function, test file) pairs, 186 of them in test files that never mention the function's name.
+- **Score:** precision and recall of the named test files against the key, F1 per function, averaged; three runs per
+  arm.
+
+## Before choosing the task: a size probe
+
+[`probe/`](probe/) measured Savant at 0.5M, 1M, 2M and 3.5M tokens, five runs per cell, on real statutory text and on
+look-alike records: lookups, two-step chains, enumeration, absence and contradictions, by position. That is why the
+corpus is a 1.7M-token repository and not a larger one. Its tables and raw records are in the folder.
 
 ## Reproduce
 
 ```
-./reproduce.sh
+git clone https://github.com/mdlog/testreach && cd testreach && ./reproduce.sh
 ```
 
-From a clean clone, with no API key: fetches networkx at the pinned commit, runs its test suite with per-test
-coverage, rebuilds the answer key, checks it against the committed key, re-draws the registered questions from the
-seed, and re-scores the committed raw API records.
+No API key needed: it fetches networkx at the pinned commit, runs its test suite with per-test coverage (about five
+minutes), rebuilds the key and checks it against the committed key, re-draws the 48 functions from the seed, re-scores
+every committed API record and checks that `results/table.md` and this README's table are exactly what comes out, and
+rebuilds the probe tables. `SUBQ_API_KEY=... ./reproduce.sh --live` repeats every request with your own key.
+
+Ask about any function yourself:
+
+```
+SUBQ_API_KEY=... python -m testreach.ask "networkx/algorithms/flow/preflowpush.py::preflow_push_impl"
+```
+
+## What this does not show
+
+- networkx is public and Savant has seen it. The no-source arm measures how much that alone explains.
+- The key is what ran on one platform with one set of package versions (pinned in `key/requirements.txt`).
+- "Never names it" is a proxy for indirect reach (the name does not occur as a word in the test file), not a call-graph
+  distance.
 
 ## Layout
 
 | path | what |
 |---|---|
-| `PREREGISTRATION.md` | corpus, key, questions, arms, scoring rule, decision rule, pilot numbers |
-| `testreach/` | the harness: corpus, key builder, question draw, the arms, the scorer |
-| `key/` | the answer key from coverage, and the pinned test environment |
+| `PREREGISTRATION.md` | the plan, fixed before the runs, and the addendum |
+| `testreach/` | harness: corpus, key builder, question draw, the arms (`arms.py`, `agent.py`), runner, scorer |
+| `key/` | the answer key from coverage, the stable-id list, the pinned test environment |
 | `questions/registered.json` | the 48 registered functions |
+| `results/raw/` | every registered request as sent and as returned, `usage` object included |
+| `results/table.md`, `results/scores.json` | what the scorer computes from `results/raw/` |
 | `pilot/` | every request made before registration |
-| `probe/` | the size probe that chose the working range, with its raw records |
-| `results/raw/` | every registered request as sent and as returned, usage object included |
+| `probe/` | the size probe, with its raw records |
+| `demo/` | the demo video, rendered from one real run (`demo/take.json`) and `results/scores.json` |
 
 networkx is BSD-3-Clause; see [NOTICE](NOTICE). This repository's own code is MIT.

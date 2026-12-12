@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>testreach demo</title>
+<style>
+  :root { --bg:#0c0f14; --panel:#121720; --line:#232a36; --text:#e8ebf1; --dim:#8b94a7; --accent:#ffb454;
+          --hit:#7fd962; --miss:#f07178; --wrong:#f29e74; --bar:#56657f; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text);
+               font-family:"Inter", "DejaVu Sans", sans-serif; }
+  .mono { font-family:"DejaVu Sans Mono", monospace; }
+  .scene { position:absolute; inset:0; opacity:0; }
+  .kicker { font-family:"DejaVu Sans Mono", monospace; font-size:24px; letter-spacing:.14em; color:var(--dim); text-transform:uppercase; }
+  #draft { position:absolute; right:40px; top:30px; padding:8px 16px; border:2px solid var(--miss); color:var(--miss); border-radius:8px;
+           font-family:"DejaVu Sans Mono", monospace; font-size:22px; display:none; z-index:5; background:#0c0f14; }
+
+  #a { padding:130px 140px; }
+  #a h1 { font-family:"Inter Display","Inter",sans-serif; font-weight:600; font-size:104px; line-height:1.06; letter-spacing:-.02em; margin-top:34px; }
+  #a .sub { font-size:40px; color:var(--dim); margin-top:30px; }
+  #a .count { font-family:"DejaVu Sans Mono", monospace; font-size:160px; color:var(--accent); margin-top:60px; letter-spacing:-.03em; }
+  #a .unit { font-size:36px; color:var(--text); margin-top:6px; }
+
+  #b { padding:50px 100px; }
+  .term { width:1720px; height:700px; background:var(--panel); border:1px solid var(--line); border-radius:18px; overflow:hidden; position:relative; }
+  .term .bar { height:54px; border-bottom:1px solid var(--line); display:flex; align-items:center; padding:0 22px; gap:10px; }
+  .term .dot { width:14px; height:14px; border-radius:50%; background:#2c3442; }
+  .term .name { margin-left:14px; font-family:"DejaVu Sans Mono", monospace; font-size:20px; color:var(--dim); }
+  .term .view { position:absolute; left:0; right:0; top:54px; bottom:0; overflow:hidden; }
+  .term .body { position:absolute; left:34px; right:34px; top:22px; font-family:"DejaVu Sans Mono", monospace; font-size:25px; line-height:37px; white-space:pre; }
+  .ln { height:37px; opacity:0; }
+  .dimt { color:var(--dim); } .acc { color:var(--accent); } .hit { color:var(--hit); } .miss { color:var(--miss); } .wrong { color:var(--wrong); }
+  .box { outline:3px solid var(--accent); outline-offset:6px; border-radius:4px; }
+  #note { position:absolute; left:100px; right:100px; top:772px; padding:20px 30px; border-left:5px solid var(--accent); background:#171d28;
+          font-size:31px; line-height:1.4; opacity:0; }
+  #note b { color:var(--accent); font-weight:600; }
+
+  #c { padding:56px 120px; }
+  #c h2 { font-family:"Inter Display","Inter",sans-serif; font-weight:600; font-size:56px; letter-spacing:-.015em; margin-top:14px; }
+  #c .sub { font-size:26px; color:var(--dim); margin-top:10px; }
+  #rows { margin-top:28px; }
+  .row { display:flex; align-items:center; height:76px; opacity:0; }
+  .row .lab { width:580px; font-size:29px; line-height:1.12; }
+  .row .lab small { display:block; font-size:20px; color:var(--dim); margin-top:3px; }
+  .row .track { position:relative; width:700px; height:38px; background:#161c26; border-radius:4px; }
+  .row .fill { position:absolute; left:0; top:0; bottom:0; width:0; background:var(--bar); border-radius:4px; }
+  .row .rng { position:absolute; top:16px; height:6px; background:#ffffffaa; border-radius:3px; }
+  .row.full .fill { background:var(--accent); } .row.full .lab { font-weight:600; }
+  .row.ctl .fill { background:#343d4d; } .row.ctl .lab { color:var(--dim); }
+  .row .val { font-family:"DejaVu Sans Mono", monospace; font-size:33px; margin-left:26px; width:110px; }
+  .row .rec { font-family:"DejaVu Sans Mono", monospace; font-size:22px; color:var(--dim); margin-left:10px; width:250px; white-space:nowrap; }
+  #verdict { margin-top:20px; padding:18px 26px; border:1px solid var(--line); border-radius:12px; font-size:27px; line-height:1.4; opacity:0; background:#121720; }
+  #verdict b { font-weight:600; } #verdict .y { color:var(--hit); } #verdict .n { color:var(--miss); }
+
+  #d { padding:200px 140px; }
+  #d h2 { font-family:"Inter Display","Inter",sans-serif; font-weight:600; font-size:84px; letter-spacing:-.02em; }
+  #d ul { list-style:none; margin-top:44px; font-size:40px; line-height:1.6; color:var(--text); }
+  #d li::before { content:"— "; color:var(--accent); }
+  #d .url { font-family:"DejaVu Sans Mono", monospace; font-size:50px; color:var(--accent); margin-top:60px; }
+</style>
+</head>
+<body>
+<div id="draft">DRAFT · runs still in progress · do not post</div>
+<div class="scene" id="a">
+  <div class="kicker">testreach · built with Savant</div>
+  <h1>Which test files run<br>this function?</h1>
+  <div class="sub" id="a-sub"></div>
+  <div class="count" id="a-count">0</div>
+  <div class="unit" id="a-unit">prompt tokens in one request, as counted by the API</div>
+</div>
+<div class="scene" id="b">
+  <div class="term"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name" id="b-name"></span></div>
+    <div class="view"><div class="body" id="tb"></div></div></div>
+  <div id="note"></div>
+</div>
+<div class="scene" id="c">
+  <div class="kicker">the comparison</div>
+  <h2 id="c-h"></h2>
+  <div class="sub">F1 per function against per-test coverage: mean of the runs, white mark = lowest to highest run. Right: share found of the test files that never name the function.</div>
+  <div id="rows"></div>
+  <div id="verdict"></div>
+</div>
+<div class="scene" id="d">
+  <h2>Checkable without us.</h2>
+  <ul><li>questions and scoring rule committed before the runs</li><li>answer key from coverage, rebuilt in public CI</li><li>every API record, with its usage, in the repository</li></ul>
+  <div class="url">github.com/mdlog/testreach</div>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const fmt = (n) => Math.round(n).toLocaleString("en-US");
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const norm = (s) => s.toLowerCase().replace(/[^a-z0-9.]/g, "");
+const X = 0.35;
+let D, B = {}, lines = [], rows = [], END = 0, T = {};
+
+// time (s, from the start of the video) of the first word of `phrase` in beat `id`; null if it is not said
+function at(id, phrase, edge = "start") {
+  const b = B[id], want = phrase.split(/\s+/).map(norm);
+  for (let i = 0; i + want.length <= b.words.length; i++) {
+    if (want.every((w, k) => norm(b.words[i + k].text).startsWith(w) || w.startsWith(norm(b.words[i + k].text)) && norm(b.words[i + k].text).length > 2)) {
+      const w = edge === "start" ? b.words[i] : b.words[i + want.length - 1];
+      return b.startS + b.leadS + w[edge];
+    }
+  }
+  return null;
+}
+const first = (id, phrases, fallback) => phrases.map((p) => at(id, p)).find((x) => x !== null) ?? fallback;
+
+window.init = (data) => {
+  D = data;
+  data.audio.forEach((b) => (B[b.id] = b));
+  END = data.audio.reduce((t, b) => Math.max(t, b.startS + b.segmentS), 0);
+  const t = data.take, u = t.usage, sc = data.scores;
+  const final = ["full", "rag", "mapreduce", "mapreduce8", "agent", "closed"].every((k) => sc.arms[k] && sc.arms[k].runs === 3) && sc.decision && sc.addendum_agent;
+  $("#draft").style.display = final ? "none" : "block";
+  $("#a-sub").textContent = `All of networkx 3.4.2: ${fmt(t.files)} files, tests included. Nothing retrieved, nothing summarised.`;
+  $("#b-name").textContent = `testreach: one real run (${t.ts.slice(0, 10)}), the ${Math.round(t.latency_s)} s wait shortened`;
+
+  // ---- A
+  const a = B["1-ask"];
+  T.countFrom = first("1-ask", ["in one request"], a.startS + 1.2);
+  T.countTo = at("1-ask", "tokens", "end") ?? a.startS + a.segmentS - 0.6;
+
+  // ---- B: the terminal, text exactly as `python -m testreach.ask` printed it
+  const b = B["2-run"], s0 = b.startS;
+  const add = (when, html, o = {}) => lines.push({ at: when, html, ...o });
+  const cmd = `python -m testreach.ask "${t.function}"`;
+  add(s0 + 0.05, "", { type: cmd, until: s0 + 0.85 });
+  add(s0 + 0.95, `<span class="dimt">corpus: networkx 3.4.2, ${fmt(t.files)} files, ${fmt(t.characters)} characters, sent whole in one request</span>`);
+  add(s0 + 1.05, `<span class="dimt">question: which test files execute ${esc(t.function)}?</span>`);
+  add(s0 + 1.15, "");
+  add(s0 + 1.2, "", { wait: [s0 + 1.2, s0 + 2.1] });
+  add(s0 + 2.2, "");
+  add(s0 + 2.25, `<span id="tok">prompt tokens: ${fmt(u.prompt_tokens)}</span>   output tokens: ${fmt(u.completion_tokens)}   seconds: ${Math.round(t.wall_s)}`);
+  const tKey = first("2-run", ["test files execute"], s0 + 2.8) - 0.2;
+  add(tKey, "");
+  add(tKey + 0.05, `Savant named ${t.named.length} test files; coverage says ${t.key.length} execute the function`);
+  add(tKey + 0.1, "");
+  const tList = first("2-run", ["Savant found"], tKey + 3);
+  const all = [...new Set([...t.named, ...t.key])].sort(), named = new Set(t.named), key = new Set(t.key), direct = new Set(t.direct);
+  const span = Math.min(2.2, 0.25 * all.length);
+  all.forEach((f, i) => {
+    const m = named.has(f) && key.has(f) ? ["hit", "hit   "] : key.has(f) ? ["miss", "missed"] : ["wrong", "wrong "];
+    const how = !key.has(f) ? "" : direct.has(f) ? "  (names the function)" : "  (never names it)";
+    add(tList + span * i / Math.max(1, all.length), `  <span class="${m[0]}">${m[1]}</span>  ${esc(f)}<span class="dimt">${how}</span>`);
+  });
+  const s = t.score, tEnd = tList + span + 0.3;
+  add(tEnd, "");
+  add(tEnd + 0.1, `<span class="acc">precision ${Math.round(100 * s.precision)}%   recall ${Math.round(100 * s.recall)}%   F1 ${s.f1.toFixed(2)}</span>`);
+  $("#tb").innerHTML = lines.map((l, i) => `<div class="ln" id="l${i}">${l.html}</div>`).join("");
+  T.tokFrom = s0 + 2.3; T.tokTo = tKey;
+  T.note = first("2-run", ["none of them", "only"], tKey + 1.5);
+  const nm = t.function.split("::")[1].split(".").pop();
+  $("#note").innerHTML = `<b>${fmt(u.prompt_tokens)} tokens</b>: the whole repository in a single request. `
+    + (t.direct.length === 0 ? `No test file contains the name <span class="mono">${esc(nm)}</span>, so searching for it finds <b>0 of ${t.key.length}</b>.`
+                             : `Only <b>${t.direct.length} of ${t.key.length}</b> of these test files contain the name <span class="mono">${esc(nm)}</span>.`);
+
+  // ---- C: rows straight from results/scores.json, in the order of the bars
+  const arms = sc.arms, c = B["3-table"];
+  const mean = (xs) => xs.reduce((p, q) => p + q, 0) / xs.length;
+  const spec = [["full", "Whole repository, one request", "Savant, 1.73M tokens per request", "full", ["whole repository"]],
+                ["agent", "Search agent", "same model, at most 128K per request; greps and reads", "", ["search agent"]],
+                ["mapreduce8", "Map-reduce, 8 functions per pass", "19 windows of ~100K tokens, then notes", "", ["map-reduce"]],
+                ["mapreduce", "Map-reduce, 2 functions per pass", "19 windows of ~100K tokens, then notes", "", ["map-reduce"]],
+                ["rag", "Retrieval", "keyword + embeddings, reranked, into 128K", "", ["retrieval"]],
+                ["closed", "No source at all", "what the model already knows", "ctl", ["search agent"]]];
+  rows = spec.filter(([k]) => arms[k] && arms[k].f1_by_run).map(([k, lab, sub, cls, ph], i) => {
+    const r = arms[k];
+    return { k, lab, sub, cls, at: first("3-table", ph, c.startS + 0.6 + 1.2 * i), f1: mean(r.f1_by_run), lo: Math.min(...r.f1_by_run),
+             hi: Math.max(...r.f1_by_run), ind: mean(r.recall_indirect_by_run), runs: r.runs };
+  });
+  const runs = Math.min(...rows.map((r) => r.runs));
+  $("#c-h").textContent = `Same ${sc.functions} functions. Same reader. ${["No", "One run", "Two runs", "Three runs"][runs] || runs + " runs"} each.`;
+  $("#rows").innerHTML = rows.map((r, i) => `<div class="row ${r.cls}" id="r${i}"><div class="lab">${r.lab}<small>${r.sub}</small></div>`
+    + `<div class="track"><div class="fill" id="f${i}"></div><div class="rng" id="g${i}"></div></div><div class="val" id="v${i}"></div><div class="rec" id="i${i}"></div></div>`).join("");
+  const dec = sc.decision || {}, ad = sc.addendum_agent;
+  const others = ["rag", "mapreduce", "mapreduce8"].filter((k) => dec[k]);
+  const least = others.length ? Math.min(...others.map((k) => dec[k].difference)) : null;
+  const sign = (x) => (x >= 0 ? "+" : "") + x.toFixed(2);
+  $("#verdict").innerHTML = !sc.decision ? `<b>Decision rule:</b> not applied yet, the runs are still in progress.`
+    : `<b>Rule fixed before the runs:</b> lead retrieval and both map-reduce settings by at least 0.10 F1, every run above theirs. `
+      + (least === null ? "" : `Smallest lead ${sign(least)}: <b class="${dec.full_corpus_clearly_wins ? "y" : "n"}">${dec.full_corpus_clearly_wins ? "met" : "not met"}</b>. `)
+      + (ad ? `Search agent (added and registered before it ran): lead ${sign(ad.difference)}, <b class="${ad.full_corpus_clearly_wins ? "y" : "n"}">${ad.full_corpus_clearly_wins ? "met" : "not met"}</b>.` : "");
+  T.verdict = first("3-table", ["By the rule", "It beats"], c.startS + c.segmentS - 3);
+  return END;
+};
+
+window.seek = (t) => {
+  const s = (id) => [B[id].startS, B[id].startS + B[id].segmentS];
+  const fade = ([a, b], first, last) => (first ? 1 : clamp((t - a) / X)) * (last ? 1 : clamp((b - t) / X));
+  $("#a").style.opacity = fade(s("1-ask"), true, false);
+  $("#b").style.opacity = fade(s("2-run"), false, false);
+  $("#c").style.opacity = fade(s("3-table"), false, false);
+  $("#d").style.opacity = fade(s("4-check"), false, true);
+  // A: count up while the number is said
+  $("#a-count").textContent = fmt(D.take.usage.prompt_tokens * ease((t - T.countFrom) / Math.max(0.6, T.countTo - T.countFrom)));
+  $("#a-count").style.opacity = $("#a-unit").style.opacity = clamp((t - T.countFrom + 0.3) / 0.3);
+  // B: terminal
+  let lastVisible = 0;
+  lines.forEach((l, i) => {
+    const el = $("#l" + i), on = t >= l.at;
+    el.style.opacity = on ? 1 : 0;
+    if (on) lastVisible = i;
+    if (l.type) {
+      const k = Math.round(l.type.length * clamp((t - l.at) / (l.until - l.at)));
+      el.innerHTML = `<span class="dimt">$</span> ${esc(l.type.slice(0, k))}${t < l.until + 0.3 && Math.floor(t * 3) % 2 ? "▌" : ""}`;
+    }
+    if (l.wait) {
+      const p = clamp((t - l.wait[0]) / (l.wait[1] - l.wait[0])), real = D.take.latency_s;
+      const spin = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏"[Math.floor(t * 12) % 10];
+      el.innerHTML = p < 1 ? `<span class="acc">${spin}</span> waiting for Savant   ${Math.round(real * p)} s   <span class="dimt">(real wait ${Math.round(real)} s, shown faster)</span>`
+                           : `<span class="dimt">✓ answered after ${Math.round(real)} s</span>`;
+    }
+  });
+  const room = 700 - 54 - 36, need = (lastVisible + 1) * 37;
+  $("#tb").style.transform = `translateY(${-Math.max(0, need - room)}px)`;
+  const tok = $("#tok");
+  if (tok) tok.className = t >= T.tokFrom && t < T.tokTo + 1.2 ? "box acc" : "acc";
+  $("#note").style.opacity = clamp((t - T.note) / 0.35);
+  // C: each bar grows when the narration names its arm
+  rows.forEach((r, i) => {
+    const p = ease((t - r.at) / 1.0);
+    $("#r" + i).style.opacity = clamp((t - r.at + 0.3) / 0.3);
+    $("#f" + i).style.width = (700 * r.f1 * p) + "px";
+    const g = $("#g" + i);
+    g.style.left = (700 * r.lo) + "px"; g.style.width = Math.max(6, 700 * (r.hi - r.lo)) + "px"; g.style.opacity = clamp((t - r.at - 0.9) / 0.3);
+    $("#v" + i).textContent = (r.f1 * p).toFixed(2);
+    $("#i" + i).textContent = p > 0.95 ? `never named ${Math.round(100 * r.ind)}%` : "";
+  });
+  $("#verdict").style.opacity = clamp((t - T.verdict) / 0.4);
+};
+</script>
+</body>
+</html>
