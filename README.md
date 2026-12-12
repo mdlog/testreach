@@ -47,6 +47,22 @@ request.
 - **Score:** precision and recall of the named test files against the key, F1 per function, averaged; three runs per
   arm.
 
+**Timing, from GitHub's side:** the CI run for the registration commit was created at 12:16:17 UTC on 12 December;
+the first registered request was sent at 12:16:25 UTC (`attempts[].t_start` in `results/raw/mapreduce8.jsonl`).
+
+### Deviations
+
+- **Search-agent arm added** after registration, in the dated addendum (`8f5f0b7`, committed 14:04:49 UTC). The
+  same command pushed it, read `main` back from GitHub's API, and only then started the arm; the first agent request
+  was sent at 14:04:53 UTC. GitHub's own record of the push, the commit's CI run, is stamped 14:04:54 UTC, one second
+  after that request.
+- **Queueing changed during the runs** (`1f26b9b`, 12:36 UTC): short requests may now pass a large one that is
+  waiting for room under the 5M-token limit. Only the order in which requests leave changed, not what they contain.
+  The arms then running were stopped and restarted to pick it up; requests in flight at that moment got no response and
+  left no record, and were sent again.
+- **Nothing else.** `git diff 07cf7f8 HEAD -- testreach/score.py` shows the scoring of the registered arms unchanged;
+  the additions only report the agent and keep its step records out of the request counts.
+
 ## Before choosing the task: a size probe
 
 [`probe/`](probe/) measured Savant at 0.5M, 1M, 2M and 3.5M tokens, five runs per cell, on real statutory text and on
